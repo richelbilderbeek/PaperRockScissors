@@ -72,10 +72,7 @@ void QtPaperRockScissorsWidget::OnTimer()
 void QtPaperRockScissorsWidget::paintEvent(QPaintEvent *)
 {
   QPainter painter(this);
-  painter.drawPixmap(
-    this->rect(),
-    m_pixmap
-  );
+  painter.drawPixmap(this->rect(), m_pixmap);
 }
 
 void QtPaperRockScissorsWidget::SetAll(

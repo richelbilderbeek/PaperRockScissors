@@ -1,7 +1,6 @@
 #include "qtpaperrockscissorsmaindialog.h"
 
 #include <cassert>
-#include <iostream>
 
 #include "qtpaperrockscissorswidget.h"
 #include "ui_qtpaperrockscissorsmaindialog.h"
@@ -9,15 +8,7 @@
 QtPaperRockScissorsMainDialog::QtPaperRockScissorsMainDialog(QWidget *parent) :
   ribi::QtHideAndShowDialog(parent),
   ui(new Ui::QtPaperRockScissorsMainDialog),
-  m_widget{
-    new QtPaperRockScissorsWidget(
-      600,
-      400,
-      ribi::prs::PaperRockScissorsSimulation::Initialization::random,
-      42,
-      this
-    )
-  }
+  m_widget{new QtPaperRockScissorsWidget(600, 400, ribi::prs::PaperRockScissorsSimulation::Initialization::random, 42, this)}
 {
   ui->setupUi(this);
 
@@ -45,20 +36,8 @@ void QtPaperRockScissorsMainDialog::OnAnyChange()
   using Init = ribi::prs::PaperRockScissorsSimulation::Initialization;
   const std::string text{
    ui->box_initialization_type->currentText().toStdString()};
-  Init init = Init::random;
-  if (text == "Vertical bands")
-  {
-    init = Init::vertical_bands;
-  }
-  else if (text == "Random")
-  {
-    init = Init::random;
-  }
-  else
-  {
-    std::cerr << text << std::endl;
-    assert(!"Should not get here");
-  }
+  assert(text == "Vertical bands" || text == "Random");
+  const Init init = text == "Vertical bands" ? Init::vertical_bands : Init::random;
 
   m_widget->SetAll(
     ui->box_width->value(),

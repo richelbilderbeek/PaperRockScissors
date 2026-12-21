@@ -45,7 +45,6 @@ void ribi::prs::PaperRockScissorsSimulation::Next()
         case 1: ++dx; break;
         case 2: ++dy; break;
         case 3: --dx; break;
-        default: assert(!"Should not get here");
       }
       CellType& here{m_grid[y][x]};
       const CellType& neighbour{m_grid[(y+dy+height)%height][(x+dx+width)%width]};
@@ -78,8 +77,7 @@ void ribi::prs::PaperRockScissorsSimulation::SetInitialization(const Initializat
             case 0: celltype = CellType::paper; break;
             case 1: celltype = CellType::rock; break;
             case 2: celltype = CellType::scissors; break;
-            default: assert(!"Should not get here");
-          }
+              }
         }
           break;
         case Initialization::vertical_bands:

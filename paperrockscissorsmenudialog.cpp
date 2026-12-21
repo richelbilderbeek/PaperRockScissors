@@ -21,14 +21,9 @@ ribi::prs::MenuDialog::MenuDialog()
 
 }
 
-int ribi::prs::MenuDialog::ExecuteSpecific(const std::vector<std::string>& argv) noexcept
+int ribi::prs::MenuDialog::ExecuteSpecific(const std::vector<std::string>&) noexcept
 {
-  const int argc = static_cast<int>(argv.size());
-  if (argc > 0) //Always
-  {
-    std::cout << GetHelp() << '\n';
-    return 0;
-  }
+  std::cout << GetHelp() << '\n';
   return 0;
 }
 
